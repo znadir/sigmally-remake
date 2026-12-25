@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <title>Dark Cells</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2322d3ee'/></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="info">
+      <div id="score">Score: <span id="mass">0</span></div>
+      <div id="perf"></div>
+      <div id="server"></div>
+    </div>
+    <div id="leaderboard">
+      <h2>Leaderboard</h2>
+      <ol id="leaders"></ol>
+    </div>
+    <canvas id="minimap"></canvas>
+    <div id="chat">
+      <div id="chat-window">
+        <div id="chat-scroll" role="scrollbar" aria-controls="chat-log" aria-label="Chat scroll position" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="chat-thumb"></div></div>
+        <ul id="chat-log"></ul>
+      </div>
+      <div id="chat-row">
+        <button id="chat-toggle" type="button" title="Hide chat" aria-label="Hide chat" aria-controls="chat-window" aria-expanded="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>
+        </button>
+        <input id="chat-input" type="text" maxlength="80" placeholder="Press Enter To Chat" autocomplete="off" aria-label="Chat message">
+      </div>
+    </div>
+    <div id="touch-controls">
+      <button id="btn-split" type="button">Split</button>
+      <button id="btn-eject" type="button">Eject</button>
+      <button id="btn-pause" type="button">Pause</button>
+    </div>
+  </div>
+
+  <div id="menu" class="overlay">
+    <form id="menu-card" class="card">
+      <h1>Dark Cells</h1>
+      <p id="subtitle"></p>
+      <dl id="stats" class="hidden">
+        <div><dt>Score</dt><dd id="stat-mass">0</dd></div>
+        <div><dt>Time</dt><dd id="stat-time">0:00</dd></div>
+        <div><dt>Eaten</dt><dd id="stat-kills">0</dd></div>
+      </dl>
+      <div class="play-row">
+        <input id="name" type="text" maxlength="15" placeholder="Nickname" aria-label="Nickname" autocomplete="off">
+        <button id="play" type="submit">Play</button>
+      </div>
+      <p id="mode" role="status"></p>
+      <dl class="help">
+        <div><dt>Move</dt><dd>Mouse</dd></div>
+        <div><dt>Split</dt><dd>Space</dd></div>
+        <div><dt>Eject</dt><dd>W</dd></div>
+        <div><dt>Zoom</dt><dd>Scroll</dd></div>
+        <div><dt>Chat</dt><dd>Enter</dd></div>
+        <div id="help-pause"><dt>Pause</dt><dd>P / Esc</dd></div>
+      </dl>
+    </form>
+  </div>
+
+  <div id="paused" class="overlay hidden">
+    <div class="card">
+      <h1>Paused</h1>
+      <button id="resume" type="button">Resume</button>
+    </div>
+  </div>
+
+  <script src="world.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
